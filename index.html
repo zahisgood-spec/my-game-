@@ -4776,9 +4776,13 @@ function draw(dt){
   if(cine)drawCine();
   if(kfx)drawKill(dt);
  if(die)drawDie();
-  if(joy){x.fillStyle="#ffffff22";x.beginPath();x.arc(joy.a,joy.b,44,0,7);x.fill();x.fillStyle="#ffffff88";x.beginPath();x.arc(joy.c,joy.d,18,0,7);x.fill()}
+  if(state=="play")drawJoy();
  if((tt-=dt)>0){x.font="900 30px system-ui";x.textAlign="center";x.lineWidth=6;x.strokeStyle="#161c3d";x.fillStyle="#ffd23f";x.strokeText(toast,W0/2,H0*.3);x.fillText(toast,W0/2,H0*.3)}
 }
+function drawSmooth(dt){const k=1-Math.exp(-dt*30),keep=P.map(p=>{if(!p)return;const x0=p.x,y0=p.y;if(p.rx==null||Math.hypot(x0-p.rx,y0-p.ry)>6){p.rx=x0;p.ry=y0}else{p.rx+=(x0-p.rx)*k;p.ry+=(y0-p.ry)*k}p.x=p.rx;p.y=p.ry;return[x0,y0]});try{draw(dt)}finally{P.forEach((p,i)=>{if(keep[i]){p.x=keep[i][0];p.y=keep[i][1]}})}}
+function drawJoy(){if(!joy&&(!matchMedia("(pointer:coarse)").matches||W.classList.contains("modopen")))return;const ta=joy?joy.a:82,tb=joy?joy.b:H0-60,v=drawJoy.v||(drawJoy.v={a:ta,b:tb,u:0,w:0});v.a+=(ta-v.a)*.35;v.b+=(tb-v.b)*.35;v.u+=((joy?joy.c-joy.a:0)-v.u)*.45;v.w+=((joy?joy.d-joy.b:0)-v.w)*.45;const a=v.a,b=v.b,c=a+v.u,d=b+v.w;x.save();x.shadowColor="transparent";x.globalAlpha=joy?1:.7;x.fillStyle="#161c3daa";x.strokeStyle="#cfd8ff";x.lineWidth=3;x.beginPath();x.arc(a,b,50,0,7);x.fill();x.stroke();
+ x.fillStyle="#cfd8ff";for(let k=0;k<4;k++){x.save();x.translate(a,b);x.rotate(k*Math.PI/2);x.beginPath();x.moveTo(43,0);x.lineTo(35,-6);x.lineTo(35,6);x.fill();x.restore()}
+ x.fillStyle=C[0];x.strokeStyle="#161c3d";x.lineWidth=4;x.beginPath();x.arc(c,d,25,0,7);x.fill();x.stroke();x.fillStyle="#ffffff66";x.beginPath();x.arc(c-7,d-8,8,0,7);x.fill();x.restore()}
 function watch(dt){
  const me=P[0];danger=0;foe=null;if(!me.alive||!me.cells.length)return;let m=24;
  for(const o of P)if(o!=me&&o.alive)for(let k=0;k<me.line.length;k+=5){const d=Math.hypot(o.x-me.line[k][0],o.y-me.line[k][1]);if(d<m){m=d;foe=o}}
@@ -4795,7 +4799,7 @@ function frame(t){
   frame.acc=(frame.acc||0)+dt*(slow>0?24:68)*CQ.ts;
   for(;frame.acc>=1&&state=="play";frame.acc--)for(const p of P)if(p.alive&&state=="play"&&!(p.id>1&&p.id!=8&&(frozen>0||(p.sk=(p.sk||0)+1)%(p.id==9||p.id==4?8:4)==0))){if(p.id==8&&(p.sk=(p.sk||0)+1)%10==0){step(p);if(!p.alive||state!="play")continue}step(p);if(p.id==1){p.sp=(p.sp||0)+up.spd+(fv>0?.25:0)+CQ.spd-1;while(p.sp>=1){p.sp--;if(p.alive&&state=="play")step(p)}}if(p.boost>0&&p.n&1&&p.alive&&state=="play")step(p)}}
  if(state=="dying"&&(dying-=dt)<=0){die=null;cv.style.transform="";hideUI(0);state="play";end(false)}
- draw(state=="pause"||state=="pick"||state=="cine"?0:state=="dying"||slow>0?dt*.5:dt);if((frame.f=(frame.f||0)+1)%10==0&&state=="play")hud();raf=requestAnimationFrame(frame);
+ drawSmooth(state=="pause"||state=="pick"||state=="cine"?0:state=="dying"||slow>0?dt*.5:dt);if((frame.f=(frame.f||0)+1)%10==0&&state=="play")hud();raf=requestAnimationFrame(frame);
 }
 const SK="bb_land_save";
 const pack=a=>{const o=[];for(let i=0,j;i<a.length;i=j){for(j=i+1;j<a.length&&a[j]===a[i];j++);o.push(a[i],j-i)}return o};
@@ -5170,4 +5174,5 @@ const tag=()=>b.querySelector(".hrec").textContent="👑 "+best().toFixed(1)+"%"
 @media (max-width:600px) and (orientation:portrait){#cqmod .pn{max-height:40dvh!important}}
 </style>
 <style id="moddash">@media (max-width:600px) and (orientation:portrait){#ld2.modopen .dash{left:14px!important;margin:0!important;width:64px!important;height:64px!important;bottom:var(--pb)!important}#ld2.modopen .dtip{display:none}}</style>
+<style id="joylayout">@media (pointer:coarse){#ld2 .dtip{bottom:calc(190px + env(safe-area-inset-bottom,0px))}}@media (pointer:coarse) and (orientation:portrait){#ld2:not(.modopen) .dash{left:auto!important;right:22px!important;margin:0!important;width:80px!important;height:80px!important;bottom:calc(16px + env(safe-area-inset-bottom,0px))!important}}</style>
 </body></html>

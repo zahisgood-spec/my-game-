@@ -5130,4 +5130,30 @@ const tag=()=>b.querySelector(".hrec").textContent="👑 "+best().toFixed(1)+"%"
 :is(#mod,#abmod,#svmod,#rnmod,#cqmod) .chips button.on{background:linear-gradient(#ffe36b,#ffb21f)!important;color:#2a1c05!important;text-shadow:none;box-shadow:0 3px 0 #a87700!important}
 :is(#mod,#abmod,#svmod,#rnmod,#cqmod) button:focus-visible{outline:3px solid #6ff3ff;outline-offset:2px}
 </style>
+<style id="phonefix">
+@media (max-width:600px) and (orientation:portrait){
+#hm .hw{gap:clamp(12px,1.9vh,20px)!important}
+#hm #hcard{zoom:.8}
+#hm :is(#hclassic,#hangry,#hsurv,#hland,#hrun){box-sizing:border-box!important;height:64px!important;min-height:64px!important;flex:none;margin-top:0!important;padding-top:0!important;padding-bottom:0!important;font-size:clamp(19px,5.8vw,24px)!important;white-space:nowrap}
+#hm :is(#hsurv,#hland,#hrun){gap:10px!important}
+#hm :is(#hsurv,#hland,#hrun) .hico,#hm :is(#hsurv,#hland,#hrun)>:is(svg,img,canvas):first-child{flex:none;width:56px!important;height:56px!important;margin:0!important}
+#hm :is(#hsurv,#hland,#hrun)>span{font-size:1em!important}
+#hm .hrec{font-size:11px!important;top:-9px!important}
+#ld2 .ltop .rk{zoom:.7;top:172px!important}
+}
+</style>
+<style id="modphone">
+@media (max-width:600px) and (orientation:portrait){
+:is(#mod,#abmod,#svmod,#rnmod,#cqmod) .pn{height:auto!important;max-height:52dvh!important}
+:is(#mod,#abmod,#svmod,#rnmod,#cqmod) .mbody{flex:1 1 auto!important;padding:8px 10px 12px!important}
+:is(#mod,#abmod,#svmod,#rnmod,#cqmod) .mg{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+:is(#mod,#abmod,#svmod,#rnmod,#cqmod) .mg button{min-height:44px!important;font-size:14px!important}
+:is(#mod,#abmod,#svmod,#rnmod,#cqmod) .chips{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px!important}
+:is(#mod,#abmod,#svmod,#rnmod,#cqmod) .chips button{min-height:40px!important;font-size:14px!important}
+:is(#mod,#abmod,#svmod,#rnmod,#cqmod) :is(#mtabs,.mtabs) button{min-height:40px;font-size:13px!important}
+:is(#mod,#abmod,#svmod,#rnmod,#cqmod) .mhb,:is(#mod,#abmod,#svmod,#rnmod,#cqmod) :is(#mx,.mx).mhb{width:38px!important;height:38px!important;font-size:16px!important}
+:is(#mod,#abmod,#svmod,#rnmod,#cqmod) .mlab{font-size:12px!important;margin:12px 0 6px!important}
+.mrs{display:none!important}
+}
+</style>
 </body></html>

@@ -4831,7 +4831,7 @@ function end(win){
 <div class="rrow"><div><strong>${kills}</strong>擊破對手</div><div><strong>${Math.max(best(),me).toFixed(1)}%</strong>最高紀錄</div></div></div>
 <button class="gogo" data-a="new">再玩一次</button><button class="gr" data-a="home">回首頁</button></div>`);bgStart();
 }
-function size(){const r=Math.min(2,devicePixelRatio||1);W0=innerWidth;H0=innerHeight;cv.width=W0*r;cv.height=H0*r;x.setTransform(r,0,0,r,0,0);const w=Math.min(W0-12,900),h=Math.max(160,Math.min(H0-276,w*1.4));B={w,h,x:(W0-w)/2,y:170+Math.max(0,(H0-276-h)/2)}}
+function size(){const r=Math.min(2,devicePixelRatio||1);W0=innerWidth;H0=innerHeight;cv.width=W0*r;cv.height=H0*r;x.setTransform(r,0,0,r,0,0);const w=Math.min(W0-12,900),ph=W0<=600&&H0>W0,pn=ph&&document.querySelector("#cqmod .pn"),pt=pn&&pn.offsetParent!==null||pn&&pn.getClientRects().length?pn.getBoundingClientRect().top:0,top=ph?182:170,av=pt>H0*.4?pt-top-8:H0-(ph?288:276),h=Math.max(150,Math.min(av,w*1.4));B={w,h,x:(W0-w)/2,y:top+Math.max(0,(av-h)/2)}}
 function reset(){own.fill(0);tr.fill(0);P=[];fx=[];kills=0;tt=0;sh=slow=cd=danger=combo=comboT=kick=0;rings=[];texts=[];foe=null;joy=null;frame.peak=0;items=[];itemT=0;dcd=0;up={spd:0,cd:0,mag:0,bm:0};frozen=0;goal=2;fv=flash=mb=0;die=null;cine=null;cinePend=0;cineSeen={};hideUI(0);kfx=null;cv.style.transform="";fvNext=25;revived=false;frame.acc=0;for(let k=0;k<10;k++)spawn(k);for(let k=0;k<28;k++)addItem();
  state="ready";hud();welcome()}
 /* 選顏色的變身動畫 */
@@ -4903,10 +4903,10 @@ try{const d=JSON.parse(localStorage.getItem("cqMod"));if(d)for(const k in CQ0)if
 const cqm=document.createElement("div");cqm.id="cqmod";document.body.appendChild(cqm);
 const CQT={paint:"🖌️ 走到哪佔到哪",god:"🛡️ 無敵模式",nocd:"💨 衝刺無冷卻",frz:"❄️ 冰凍對手",mag:"🧲 超級磁鐵"},CQC={spd:["移動速度",[1,1.5,2,3]],ts:["遊戲速度",[.5,1,1.5,2]],rng:["佔領範圍（打開「走到哪佔到哪」時有效）",[1,2,3,5]]};
 const cqB=(a,t,c)=>`<button data-a="${a}" class="${CQT[a]?"sw":c||""}">${t}</button>`,cqC=k=>`<div class="mlab">${CQC[k][0]}</div><div class="chips">${CQC[k][1].map(v=>`<button data-c="${k}" data-v="${v}">×${v}</button>`).join("")}</div>`;
-const cqP=[["能力",`<div class="mg">${Object.keys(CQT).map(k=>cqB(k,CQT[k])).join("")}</div>${cqC("spd")}${cqC("rng")}`],
- ["佔領",`<div class="mg">${cqB("g4","➕ 擴張地盤")}${cqB("g12","🗺️ 大幅擴張")}${cqB("up","⭐ 選強化")}${cqB("win","👑 直接勝利","warn")}</div>`],
- ["道具",`<div class="mg">${["⚡ 加速","🛡️ 護盾","💣 領地炸彈","❄️ 全場冰凍","🧲 道具磁鐵","🌟 衝刺充飽"].map((t,k)=>cqB("i"+k,t)).join("")}${cqB("rain","🎁 撒滿道具")}</div>`],
- ["其他",`<div class="mg">${cqB("killall","💀 消滅全部對手","red")}${cqB("restart","↺ 重新開始","warn")}${cqB("reset","♻️ 重置 MOD","warn")}${cqB("x","✕ 關閉面板")}</div>${cqC("ts")}<p class="hn">面板開著時遊戲照常進行。拖曳標題可移動面板，右下角可縮放。</p>`]];
+const cqP=[["✨ 能力",`<div class="mg">${Object.keys(CQT).map(k=>cqB(k,CQT[k])).join("")}</div>${cqC("spd")}${cqC("rng")}`],
+ ["🗺️ 佔領",`<div class="mg">${cqB("g4","➕ 擴張地盤")}${cqB("g12","🗺️ 大幅擴張")}${cqB("up","⭐ 選強化")}${cqB("win","👑 直接勝利","warn")}</div>`],
+ ["🎁 道具",`<div class="mg">${["⚡ 加速","🛡️ 護盾","💣 領地炸彈","❄️ 全場冰凍","🧲 道具磁鐵","🌟 衝刺充飽"].map((t,k)=>cqB("i"+k,t)).join("")}${cqB("rain","🎁 撒滿道具")}</div>`],
+ ["⚙️ 其他",`<div class="mg">${cqB("killall","💀 消滅全部對手","red")}${cqB("restart","↺ 重新開始","warn")}${cqB("reset","♻️ 重置 MOD","warn")}${cqB("x","✕ 關閉面板")}</div>${cqC("ts")}<p class="hn">面板開著時遊戲照常進行。拖曳標題可移動面板，右下角可縮放。</p>`]];
 cqm.innerHTML=`<div class="pn"><div class="mgrip"></div><div class="mh"><h2>✦ 佔領 MOD</h2><button type="button" class="mhb" data-h="op" title="面板透明度">透</button><button type="button" class="mhb" data-h="min" title="收合／展開">–</button><button type="button" class="mhb mx" data-h="x" title="關閉">✕</button></div><div class="mtabs">${cqP.map((p,i)=>`<button data-t="${i}" class="${i?"":"on"}">${p[0]}</button>`).join("")}</div><div class="mbody">${cqP.map((p,i)=>`<div class="mp${i?"":" on"}">${p[1]}</div>`).join("")}</div></div><div class="mrs"></div>`;
 const cqpn=cqm.querySelector(".pn"),cqrs=cqm.querySelector(".mrs");
 const cqmb=document.createElement("button");cqmb.id="cqmb";cqmb.textContent="MOD";{const h=q('.ltop [data-a="home"]');h.parentNode.insertBefore(cqmb,h)}
@@ -4914,7 +4914,7 @@ cqmb.addEventListener("pointerdown",e=>e.stopPropagation());
 function cqRef(){for(const k in CQT)cqm.querySelector(`[data-a="${k}"]`).classList.toggle("on",!!CQ[k]);
   cqm.querySelectorAll("[data-c]").forEach(b=>b.classList.toggle("on",CQ[b.dataset.c]==+b.dataset.v));
   cqmb.classList.toggle("act",Object.keys(CQ0).some(k=>CQ[k]!==CQ0[k]));try{localStorage.setItem("cqMod",JSON.stringify(CQ))}catch(e){}}
-function cqPlace(){const r=cqpn.getBoundingClientRect(),v=cqm.style.display=="flex"&&!cqpn.classList.contains("min");cqrs.style.visibility=v?"visible":"hidden";if(v){cqrs.style.left=r.right-44+"px";cqrs.style.top=r.bottom-44+"px"}}
+function cqPlace(){if(state!="off")size();{const p=cqm.querySelector(".pn"),o=cqm.style.display=="flex"&&p.getBoundingClientRect().top>innerHeight*.4;W.classList.toggle("modopen",o);if(o)W.style.setProperty("--pb",innerHeight-p.getBoundingClientRect().top+14+"px")}const r=cqpn.getBoundingClientRect(),v=cqm.style.display=="flex"&&!cqpn.classList.contains("min");cqrs.style.visibility=v?"visible":"hidden";if(v){cqrs.style.left=r.right-44+"px";cqrs.style.top=r.bottom-44+"px"}}
 function cqHide(){cqm.style.display="none";cqPlace()}
 cqmb.onclick=()=>{if(cqm.style.display=="flex")return cqHide();cqm.style.display="flex";cqRef();cqPlace()};
 function cqGrow(n){const me=P[0],bx=me.x/S|0,by=me.y/S|0;for(let v=-n;v<=n;v++)for(let u=-n;u<=n;u++){const a=bx+u,b=by+v;if(u*u+v*v>n*n+1||a<0||b<0||a>=G||b>=G||!IN(a,b))continue;block(a,b,i=>{own[i]=1;tr[i]=0});born[a+b*G]=now+Math.hypot(u,v)*60}reshape();hud()}
@@ -5156,4 +5156,18 @@ const tag=()=>b.querySelector(".hrec").textContent="👑 "+best().toFixed(1)+"%"
 .mrs{display:none!important}
 }
 </style>
+<style id="rankstrip">
+@media (max-width:600px) and (orientation:portrait){
+#ld2 .ltop .rk{zoom:1;position:absolute;left:0;right:0;top:112px!important;width:auto!important;max-width:none!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:0!important;margin:0;background:none!important;border:0!important;box-shadow:none!important}
+#ld2 .ltop .rk :is(header,footer,b,u){display:none!important}
+#ld2 .ltop .rk>div{position:static!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:1px;height:56px;min-width:0;width:auto!important;box-sizing:border-box;padding:2px!important;margin:0!important;background:#161c3de6!important;border:2px solid #4c5796;border-radius:10px}
+#ld2 .ltop .rk>div.mine{border-color:#ffd23f}
+#ld2 .ltop .rk>div i{width:22px!important;height:22px!important;flex:none}
+#ld2 .ltop .rk>div span{font-size:10px!important;line-height:1.2;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:center;flex:none}
+#ld2 .ltop .rk>div em{font-size:10px!important;line-height:1.1;margin:0!important;color:#ffd23f}
+}
+#cqmod .mtabs{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+@media (max-width:600px) and (orientation:portrait){#cqmod .pn{max-height:40dvh!important}}
+</style>
+<style id="moddash">@media (max-width:600px) and (orientation:portrait){#ld2.modopen .dash{left:14px!important;margin:0!important;width:64px!important;height:64px!important;bottom:var(--pb)!important}#ld2.modopen .dtip{display:none}}</style>
 </body></html>

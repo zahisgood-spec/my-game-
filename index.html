@@ -4780,9 +4780,7 @@ function draw(dt){
  if((tt-=dt)>0){x.font="900 30px system-ui";x.textAlign="center";x.lineWidth=6;x.strokeStyle="#161c3d";x.fillStyle="#ffd23f";x.strokeText(toast,W0/2,H0*.3);x.fillText(toast,W0/2,H0*.3)}
 }
 function drawSmooth(dt){const k=1-Math.exp(-dt*30),keep=P.map(p=>{if(!p)return;const x0=p.x,y0=p.y;if(p.rx==null||Math.hypot(x0-p.rx,y0-p.ry)>6){p.rx=x0;p.ry=y0}else{p.rx+=(x0-p.rx)*k;p.ry+=(y0-p.ry)*k}p.x=p.rx;p.y=p.ry;return[x0,y0]});try{draw(dt)}finally{P.forEach((p,i)=>{if(keep[i]){p.x=keep[i][0];p.y=keep[i][1]}})}}
-function drawJoy(){if(!joy&&(!matchMedia("(pointer:coarse)").matches||W.classList.contains("modopen")))return;const ta=joy?joy.a:82,tb=joy?joy.b:H0-60,v=drawJoy.v||(drawJoy.v={a:ta,b:tb,u:0,w:0});v.a+=(ta-v.a)*.35;v.b+=(tb-v.b)*.35;v.u+=((joy?joy.c-joy.a:0)-v.u)*.45;v.w+=((joy?joy.d-joy.b:0)-v.w)*.45;const a=v.a,b=v.b,c=a+v.u,d=b+v.w;x.save();x.shadowColor="transparent";x.globalAlpha=joy?1:.7;x.fillStyle="#161c3daa";x.strokeStyle="#cfd8ff";x.lineWidth=3;x.beginPath();x.arc(a,b,50,0,7);x.fill();x.stroke();
- x.fillStyle="#cfd8ff";for(let k=0;k<4;k++){x.save();x.translate(a,b);x.rotate(k*Math.PI/2);x.beginPath();x.moveTo(43,0);x.lineTo(35,-6);x.lineTo(35,6);x.fill();x.restore()}
- x.fillStyle=C[0];x.strokeStyle="#161c3d";x.lineWidth=4;x.beginPath();x.arc(c,d,25,0,7);x.fill();x.stroke();x.fillStyle="#ffffff66";x.beginPath();x.arc(c-7,d-8,8,0,7);x.fill();x.restore()}
+function drawJoy(){if(!joy)return;x.save();x.shadowColor="transparent";x.strokeStyle="rgba(255,255,255,.35)";x.lineWidth=3;x.beginPath();x.arc(joy.a,joy.b,46,0,6.283);x.stroke();x.fillStyle="rgba(255,255,255,.35)";x.beginPath();x.arc(joy.c,joy.d,20,0,6.283);x.fill();x.restore()}
 function watch(dt){
  const me=P[0];danger=0;foe=null;if(!me.alive||!me.cells.length)return;let m=24;
  for(const o of P)if(o!=me&&o.alive)for(let k=0;k<me.line.length;k+=5){const d=Math.hypot(o.x-me.line[k][0],o.y-me.line[k][1]);if(d<m){m=d;foe=o}}
@@ -5009,7 +5007,7 @@ cv.addEventListener("pointerdown",e=>{if(e.pointerType!="mouse"&&!joy)joy={id:e.
 cv.addEventListener("pointermove",e=>{if(state!="play")return;
  if(e.pointerType=="mouse"){P[0].want=Math.atan2(e.clientY-B.y-B.h/2,e.clientX-B.x-B.w/2);return}
  if(!joy||joy.id!=e.pointerId)return;let u=e.clientX-joy.a,v=e.clientY-joy.b;const l=Math.hypot(u,v);if(l<6)return;
- P[0].want=Math.atan2(v,u);if(l>44){joy.a+=u*(1-44/l);joy.b+=v*(1-44/l)}joy.c=e.clientX;joy.d=e.clientY});
+ P[0].want=Math.atan2(v,u);const k=Math.min(1,46/l);joy.c=joy.a+u*k;joy.d=joy.b+v*k});
 for(const n of["pointerup","pointercancel"])addEventListener(n,e=>{if(joy&&joy.id==e.pointerId)joy=null});
 addEventListener("keydown",e=>{if(state=="off")return;if(e.key==" ")dash();const d={ArrowRight:0,d:0,ArrowDown:1,s:1,ArrowLeft:2,a:2,ArrowUp:3,w:3}[e.key];
  if(d!=null)P[0].want=d*Math.PI/2;if(e.key=="Escape")pause();e.preventDefault();e.stopImmediatePropagation()},true);
